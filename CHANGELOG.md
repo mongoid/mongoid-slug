@@ -1,7 +1,6 @@
-## 7.2.1 (Next)
+## 7.2.1 (2026/12/21)
 
 * [#298](https://github.com/mongoid/mongoid-slug/pull/298): Fix `find` and `find_by_slug!` returning a document instead of an array for a single-element array of slugs, a regression in 7.1.0 - [@dblock](https://github.com/dblock).
-* Your contribution here.
 
 ## 7.2.0 (2026/11/24)
 
