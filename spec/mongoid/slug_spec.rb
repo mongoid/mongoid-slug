@@ -157,8 +157,39 @@ module Mongoid
           expect(Book.find([book.id])).to eql [book]
         end
 
+        it 'finds by slug as a single-element array' do
+          expect(Book.find([book.slugs.first])).to eql [book]
+        end
+
+        it 'finds by slug as a nested single-element array' do
+          expect(Book.find([[book.slugs.first]])).to eql [book]
+        end
+
+        it 'finds by repeated slugs as an array' do
+          expect(Book.find([book.slugs.first, book.slugs.first])).to eql [book]
+          expect(Book.find(book.slugs.first, book.slugs.first)).to eql [book]
+        end
+
+        it 'finds with find_by_slug! as a single-element array' do
+          expect(Book.find_by_slug!([book.slugs.first])).to eql [book]
+          expect(Book.where(title: book.title).find_by_slug!([book.slugs.first])).to eql [book]
+        end
+
+        it 'raises for a missing slug in a single-element array' do
+          expect { Book.find(['missing']) }.to raise_error(Mongoid::Errors::DocumentNotFound)
+        end
+
+        it 'returns an empty array for a missing slug when not raising' do
+          allow(Mongoid).to receive(:raise_not_found_error).and_return(false)
+          expect(Book.find(['missing'])).to eq []
+        end
+
         it 'returns an empty array if given an empty array' do
           expect(Book.find([])).to eql []
+        end
+
+        it 'returns nil if given no arguments' do
+          expect(Book.find(*[])).to be_nil
         end
       end
     end

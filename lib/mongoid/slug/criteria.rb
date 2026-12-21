@@ -45,11 +45,13 @@ module Mongoid
       #
       # @param [ Array<Object>... ] slugs The slugs to search for.
       #
-      # @return [ Array<Document>, Document ] The matching document(s).
+      # @return [ Array<Document>, Document ] An array when given an array or
+      #   multiple slugs, otherwise the matching document.
       def find_by_slug!(*slugs)
+        multi = slugs.size > 1 || slugs.first.is_a?(Array)
         slugs = find_args(slugs)
         raise_invalid if slugs.any?(&:nil?)
-        for_slugs(slugs).execute_or_raise_for_slugs(slugs)
+        for_slugs(slugs).execute_or_raise_for_slugs(slugs, multi)
       end
 
       def look_like_slugs?(*slugs)
@@ -103,10 +105,10 @@ module Mongoid
         args
       end
 
-      def execute_or_raise_for_slugs(slugs)
+      def execute_or_raise_for_slugs(slugs, multi)
         result = uniq
         check_for_missing_documents_for_slugs!(result, slugs)
-        slugs.size == 1 ? result.first : result
+        multi ? result : result.first
       end
 
       def check_for_missing_documents_for_slugs!(result, slugs)
