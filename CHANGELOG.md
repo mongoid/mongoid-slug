@@ -1,6 +1,8 @@
 ## 7.2.2 (Next)
 
 * [#300](https://github.com/mongoid/mongoid-slug/pull/300): Update danger-pr-comment to 0.4.0 - [@dblock](https://github.com/dblock).
+* [#299](https://github.com/mongoid/mongoid-slug/pull/299): Pin GitHub Actions to commit SHAs, and have Dependabot update ruby-gem-release and its release workflow in one pull request - [@dblock](https://github.com/dblock).
+* [#299](https://github.com/mongoid/mongoid-slug/pull/299): Upgrade ruby-gem-release to 0.12.0 - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ## 7.2.1 (2026/12/21)
