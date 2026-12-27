@@ -39,6 +39,7 @@ DELEUZE
 Deleuze
 deleuze
 denormalized
+Dependabot
 digitalplaywright
 dmathieu
 DocumentNotFound
@@ -134,6 +135,7 @@ samiFakhfakhScalingo
 scalingo
 Schizoanalysis
 schizoanalysis
+SHAs
 simi
 SimpleCov
 sluggable
